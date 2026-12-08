@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Space Invaders practical MVC architecture</title>
+  <desc id="description">The player and PixiJS ticker send events to the game controller. The controller changes the game model and updates the game view. The game view contains score, health, screen, and entity views.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px Arial, sans-serif; fill: #475569; }
+      .layer-title { font: 700 22px Arial, sans-serif; fill: #0f172a; }
+      .node-title { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .node-text { font: 400 15px Arial, sans-serif; fill: #334155; }
+      .arrow-label { font: 600 14px Arial, sans-serif; fill: #334155; }
+      .connector { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow); }
+      .event { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; }
+      .controller { fill: #fef3c7; stroke: #f59e0b; stroke-width: 2.5; }
+      .model { fill: #dbeafe; stroke: #3b82f6; stroke-width: 2.5; }
+      .view { fill: #dcfce7; stroke: #22c55e; stroke-width: 2.5; }
+      .view-node { fill: #f0fdf4; stroke: #86efac; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="24" fill="#ffffff"/>
+
+  <text class="title" x="600" y="48" text-anchor="middle">Space Invaders — Practical MVC</text>
+  <text class="subtitle" x="600" y="76" text-anchor="middle">Game rules stay separate from PixiJS rendering</text>
+
+  <rect class="event" x="70" y="120" width="200" height="80" rx="14" filter="url(#shadow)"/>
+  <text class="node-title" x="170" y="153" text-anchor="middle">Player input</text>
+  <text class="node-text" x="170" y="178" text-anchor="middle">Keyboard and buttons</text>
+
+  <rect class="event" x="70" y="235" width="200" height="80" rx="14" filter="url(#shadow)"/>
+  <text class="node-title" x="170" y="268" text-anchor="middle">PixiJS ticker</text>
+  <text class="node-text" x="170" y="293" text-anchor="middle">Runs each game frame</text>
+
+  <rect class="controller" x="405" y="145" width="390" height="145" rx="18" filter="url(#shadow)"/>
+  <text class="layer-title" x="600" y="183" text-anchor="middle">Controller</text>
+  <text class="node-title" x="600" y="218" text-anchor="middle">GameController</text>
+  <text class="node-text" x="600" y="246" text-anchor="middle">Handles input, collisions, rules, and game flow</text>
+
+  <rect class="model" x="80" y="410" width="390" height="175" rx="18" filter="url(#shadow)"/>
+  <text class="layer-title" x="275" y="450" text-anchor="middle">Model</text>
+  <text class="node-title" x="275" y="486" text-anchor="middle">GameModel</text>
+  <text class="node-text" x="275" y="517" text-anchor="middle">Score • health • lives • level</text>
+  <text class="node-text" x="275" y="544" text-anchor="middle">playing • gameOver • victory</text>
+
+  <rect class="view" x="620" y="365" width="500" height="315" rx="18" filter="url(#shadow)"/>
+  <text class="layer-title" x="870" y="405" text-anchor="middle">View</text>
+  <text class="node-title" x="870" y="438" text-anchor="middle">GameView</text>
+
+  <rect class="view-node" x="660" y="470" width="195" height="72" rx="12"/>
+  <text class="node-title" x="758" y="502" text-anchor="middle">ScoreView</text>
+  <text class="node-text" x="758" y="526" text-anchor="middle">Displays score</text>
+
+  <rect class="view-node" x="885" y="470" width="195" height="72" rx="12"/>
+  <text class="node-title" x="983" y="502" text-anchor="middle">HealthView</text>
+  <text class="node-text" x="983" y="526" text-anchor="middle">Displays health</text>
+
+  <rect class="view-node" x="660" y="570" width="195" height="72" rx="12"/>
+  <text class="node-title" x="758" y="602" text-anchor="middle">Screen views</text>
+  <text class="node-text" x="758" y="626" text-anchor="middle">Start, loss, victory</text>
+
+  <rect class="view-node" x="885" y="570" width="195" height="72" rx="12"/>
+  <text class="node-title" x="983" y="602" text-anchor="middle">Game entities</text>
+  <text class="node-text" x="983" y="626" text-anchor="middle">Ship, aliens, bullets</text>
+
+  <path class="connector" d="M 270 160 H 390"/>
+  <path class="connector" d="M 270 275 H 390"/>
+
+  <path class="connector" d="M 505 290 C 480 335, 420 365, 365 400"/>
+  <text class="arrow-label" x="385" y="344" text-anchor="middle">changes state</text>
+
+  <path class="connector" d="M 455 410 C 505 365, 535 335, 555 300"/>
+  <text class="arrow-label" x="520" y="382" text-anchor="middle">reads state</text>
+
+  <path class="connector" d="M 695 290 C 730 320, 770 340, 800 355"/>
+  <text class="arrow-label" x="806" y="326" text-anchor="middle">updates display</text>
+
+  <path class="connector" d="M 870 365 C 840 325, 785 300, 740 290"/>
+  <text class="arrow-label" x="890" y="326" text-anchor="middle">reports events</text>
+
+  <text class="subtitle" x="600" y="730" text-anchor="middle">index.ts loads assets, creates these objects, and connects them</text>
+</svg>
