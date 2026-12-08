@@ -10,7 +10,9 @@ import { PlayerHealthBar } from "./PlayerHealthBar";
 import { StartGameScreen } from "./StartGameScreen";
 import { GameOverScreen } from "./GameOverScreen";
 import { VictoryScreen } from "./VictoryScreen";
-import { Score } from "./Score";
+import { ScoreView } from "./views/ScoreView";
+import {GameModel} from "./models/GameModel"
+import {GameController} from "./controllers/GameController"
 import { Game } from "./Game";
 import { gsap } from "gsap";
 
@@ -31,7 +33,9 @@ console.log(
     let game: Game;
     let health: number;
     let playerLives: number;
-    let score: Score;
+    let model: GameModel;
+    let scoreView: ScoreView;
+    let controller: GameController;
     let healthBar: PlayerHealthBar;
 
     //await window load
@@ -45,7 +49,11 @@ console.log(
         bullet = new Bullet();
         app = new Application();
         healthBar = new PlayerHealthBar();
-        score = new Score();
+
+        model = new GameModel();
+        scoreView = new ScoreView();
+        controller = new GameController(model, scoreView);
+
         gameLevel = 1;
         health = 50;
         playerLives = 3;
@@ -98,7 +106,7 @@ console.log(
             if (gameOverScreen.visible || victoryScreen.visible) {
                 gameOverScreen.visible = false;
                 victoryScreen.visible = false;
-                
+
                 reset();
             }
         }
@@ -194,11 +202,10 @@ console.log(
                     game.aliens[i] = null;
                     game.world.removeChild(bullet.shipBullet);
                     bullet.shipBullet = null;
-                    score.addScore();
-                    const allAliensDeath = game.aliens.every((alien) => alien === null)
+                    controller.handleScoreIncrease()
+                    const allAliensDeath = game.aliens.every((alien) => alien === null);
 
                     if (allAliensDeath) {
-
                         showVictoryScreen();
                     }
 
@@ -207,8 +214,6 @@ console.log(
 
                     return;
                 }
-
-    
             }
         }
 
@@ -299,7 +304,7 @@ console.log(
         app.stage.addChild(startGameScreen);
         game.world.addChild(healthBar);
         game.world.addChild(spaceShip);
-        game.world.addChild(score);
+        game.world.addChild(scoreView);
         game.createAliensGroup(alienTexture);
         game.world.addChild(game.aliensContainer);
 
@@ -310,7 +315,7 @@ console.log(
             if (gameOver || victory) {
                 return;
             }
-            
+
             //game.enemiesMovement();
             spaceShip.shipMovement(app);
             bullet.moveShipBullet(game.world);
@@ -332,7 +337,7 @@ console.log(
         playerLives = 3;
 
         healthBar.resetBar();
-        score.clearScore();
+        controller.handleClearScore();
 
         function playerFireBullet(e: KeyboardEvent) {
             if (gameOver) {
